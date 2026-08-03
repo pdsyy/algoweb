@@ -25,6 +25,7 @@ import bot_item3 from "./images/bot_item3.png"
 import prev_arrow from "./images/prev-arrow.svg"
 import next_arrow from "./images/next-arrow.svg"
 import propBg from "./images/propBotBg.png"
+import video_preview_main from "./images/video_preview_main.png"
 import review_image1 from "./images/review_image1.png"
 import review_image2 from "./images/review_image2.png"
 import review_image3 from "./images/review_image3.png"
@@ -313,7 +314,7 @@ const MainPage = ({activePopup, setActivePopup, visibleHeader, setVisibleHeader}
                 </div>
 
 
-                {isMobile ?
+                {/*isMobile ?
                     <div className="trailer_main_page">
                         <motion.h2 {...fadeUp}>
                             {t.home.trailer}
@@ -399,7 +400,56 @@ const MainPage = ({activePopup, setActivePopup, visibleHeader, setVisibleHeader}
 
                         </div>
                     </div>
-                }
+                */}
+                <div className="video_demonstration">
+                    <motion.div className="video_text" {...fadeLeft}>
+                        <h2>
+                            {t.home.mainVideoText}
+                        </h2>
+                        <div className="select_bot_desc">
+                            {t.home.mainVideoDesc}
+                        </div>
+                        <a onClick = {() => {
+                            scrollToSection("catalog")
+                        }}>
+                            <div className="consult_button">{t.home.mainVideoButton}</div>
+                        </a>
+                    </motion.div>
+                    <motion.div className="video_block" {...fadeRight}>
+                        <iframe
+                            key={isPlaying ? "playing" : "stopped"}
+                            style={{
+                                width: '100%',
+                                height: '100%',
+                                border: 'none',
+                                background: isPlaying ? "black" : "",
+                                borderRadius: isPlaying ? "24px" : "32px"
+                            }}
+                            src={isPlaying
+                                ? "https://www.youtube.com/embed/zH1KVCrpSm0?autoplay=1&mute=0&si=oCgsWa31-1ZkLTj1"
+                                : "about:blank"
+                            }
+                            title="YouTube video player"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowFullScreen
+                        ></iframe>
+
+                        <AnimatePresence>
+                            {!isPlaying && (
+                                <motion.div
+                                    key="cover"
+                                    initial={{opacity: 1}}
+                                    exit={{opacity: 0, scale: 1.05}}
+                                    transition={{duration: 0.5, ease: "easeInOut"}}
+                                    className="video_cover_wrapper"
+                                    onClick={handlePlay}
+                                >
+                                    <Image src={video_preview_main} priority style={{height: "100%"}} alt="Video Cover"/>
+                                </motion.div>
+                            )}
+                        </AnimatePresence>
+                    </motion.div>
+                </div>
 
 
                 <div className="effective_algorithm" id="advantages">
