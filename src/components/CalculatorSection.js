@@ -16,7 +16,7 @@ const CalculatorSection = ({name}) => {
     const [startSum, setStartSum] = useState(10000)
 
     const [years, setYears] = useState(5);
-    const [rate, setRate] = useState(20);
+    const [rate, setRate] = useState(25);
     const [refillSum, setRefillSum] = useState(0);
 
     const [periodUnit, setPeriodUnit] = useState("Рік"); // Рік / Місяць
@@ -177,7 +177,7 @@ const CalculatorSection = ({name}) => {
                         {t.terra.calculator.labels.rate}
                     </div>
 
-                    <InputRangeBar SLIDER_MAX="40" startValue="20" inputIcon={percent_icon} value={rate}
+                    <InputRangeBar SLIDER_MAX="50" startValue="25" inputIcon={percent_icon} value={rate}
                                    setValue={setRate}/>
 
                     <div className="calculate_warn">

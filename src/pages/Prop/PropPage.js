@@ -501,7 +501,7 @@ const PropPage = ({activePopup, setActivePopup, setDarkTheme}) => {
                                     {t.prop.buySection.labels.price}
                                 </div>
                                 <div className="advantages_num">
-                                    399
+                                    350
                                     <span>USD</span>
                                 </div>
                             </div>

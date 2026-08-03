@@ -55,7 +55,7 @@ export const translations = {
                 title: "Результати говорять самі за себе",
                 subtitle: "23 з 24 місяців торгівлі закриті в плюс.",
                 stats: [
-                    {label: "Year profit", value: "+20%"},
+                    {label: "Year profit", value: "+25%"},
                     {label: "Max drawdown", value: "16.5%"},
                     {label: "Winrate", value: "72.3%"}
                 ],
@@ -186,7 +186,7 @@ export const translations = {
                     incomeMonth: "Місячний дохід",
                     totalIncome: "Загальний дохід",
                     finalBalance: "Підсумковий баланс",
-                    description: "Terra EA в середньому робить стабільні +20% на рік/1.6% на місяць.<br/>Чим більший термін інвестицій, тим більша магія складного відсотку!",
+                    description: "Terra EA в середньому робить стабільні +25% на рік/2.1% на місяць.<br/>Чим більший термін інвестицій, тим більша магія складного відсотку!",
                     descriptionAero: "Aero EA в середньому робить стабільні +30% на рік/2.5% на місяць.<br/>Чим більший термін інвестицій, тим більша магія складного відсотку!",
                     descriptionHydro: "Hydro EA в середньому робить стабільні +50% на рік/4.2% на місяць.<br/>Чим більший термін інвестицій, тим більша магія складного відсотку!"
                 }
@@ -388,11 +388,12 @@ export const translations = {
         }, home: {
             bestOfferProp:"Найкращий вибір для проп-компаній",
             piecePay: "Доступна оплата частинами",
+            trailer:"Трейлер",
             botsList: [
                 {
                     name: "Terra EA",
                     description: "Бот з найдовшою публічною статистикою в Україні.",
-                    advantages: {yearProfit: "+20%", maxDrawDown: "16.5%", winRate: "72.3%"},
+                    advantages: {yearProfit: "+25%", maxDrawDown: "16.5%", winRate: "72.3%"},
                     price: 800,
                     href: "/terra",
                     prop: false,
@@ -913,7 +914,7 @@ export const translations = {
                 title: "Результаты говорят сами за себя",
                 subtitle: "23 из 24 месяцев торговли закрыты в плюс.",
                 stats: [
-                    {label: "Year profit", value: "+20%"},
+                    {label: "Year profit", value: "+25%"},
                     {label: "Max drawdown", value: "16.5%"},
                     {label: "Winrate", value: "72.3%"}
                 ],
@@ -1044,7 +1045,7 @@ export const translations = {
                     incomeMonth: "Месячный доход",
                     totalIncome: "Общий доход",
                     finalBalance: "Итоговый баланс",
-                    description: "Terra EA в среднем делает стабильные +20% в год/1.6% в месяц.<br/>Чем больше срок инвестиций, тем больше магия сложного процента!",
+                    description: "Terra EA в среднем делает стабильные +25% в год/2.1% в месяц.<br/>Чем больше срок инвестиций, тем больше магия сложного процента!",
                     descriptionAero: "Aero EA в среднем делает стабильные +30% в год/2.5% в месяц.<br/>Чем больше срок инвестиций, тем больше магия сложного процента!",
                     descriptionHydro: "Hydro EA в среднем делает стабильные +50% в год/4.2% в месяц.<br/>Чем больше срок инвестиций, тем больше магия сложного процента!"
                 }
@@ -1245,11 +1246,12 @@ export const translations = {
         }, home: {
             bestOfferProp:"Лучший выбор для проп-компаний",
             piecePay: "Доступная оплата частями",
+            trailer:"Трейлер",
             botsList: [
                 {
                     name: "Terra EA",
                     description: "Бот с самой долгой публичной статистикой в Украине.",
-                    advantages: {yearProfit: "+20%", maxDrawDown: "16.5%", winRate: "72.3%"},
+                    advantages: {yearProfit: "+25%", maxDrawDown: "16.5%", winRate: "72.3%"},
                     price: 800,
                     href: "/terra",
                     prop: false,
@@ -1627,7 +1629,7 @@ export const translations = {
                 title: "Results speak for themselves",
                 subtitle: "23 out of 24 trading months closed in profit.",
                 stats: [
-                    {label: "Year profit", value: "+20%"},
+                    {label: "Year profit", value: "+25%"},
                     {label: "Max drawdown", value: "16.5%"},
                     {label: "Winrate", value: "72.3%"}
                 ],
@@ -1760,7 +1762,7 @@ export const translations = {
                     incomeMonth: "Monthly Income",
                     totalIncome: "Total Income",
                     finalBalance: "Final Balance",
-                    description: "Terra EA averages a stable +20% per year / 1.6% per month.<br/>The longer the investment period, the greater the magic of compound interest!",
+                    description: "Terra EA averages a stable +25% per year / 2.1% per month.<br/>The longer the investment period, the greater the magic of compound interest!",
                     descriptionAero: "Aero EA averages a stable +30% per year / 2.5% per month.<br/>The longer the investment period, the greater the magic of compound interest!",
                     descriptionHydro: "Hydro EA averages a stable +50% per year / 4.2% per month.<br/>The longer the investment period, the greater the magic of compound interest!"
                 }
@@ -1892,7 +1894,7 @@ export const translations = {
                 },
                 {
                     name: "Theodore",
-                    text: "I managed to get 20% in a month, taking into account the stops on both low-risk and high-risk settings! 😂",
+                    text: "I managed to get 25% in a month, taking into account the stops on both low-risk and high-risk settings! 😂",
                 },
             ],
             botInfoPopup: {
@@ -1972,11 +1974,12 @@ export const translations = {
         home: {
             bestOfferProp: "Best For Prop-Companies",
             piecePay: "Available payment in installments",
+            trailer:"Trailer",
             botsList: [
                 {
                     name: "Terra EA",
                     description: "The bot with the longest public statistics in Ukraine.",
-                    advantages: {yearProfit: "+20%", maxDrawDown: "16.5%", winRate: "72.3%"},
+                    advantages: {yearProfit: "+25%", maxDrawDown: "16.5%", winRate: "72.3%"},
                     price: 800,
                     href: "/terra",
                     prop: false,

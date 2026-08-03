@@ -6,7 +6,9 @@ import advantageIcon2 from "./images/advantage_icon2.svg"
 import advantageIcon3 from "./images/advantage_icon3.svg"
 import result2024 from "./images/result2024.png"
 import result2025 from "./images/result2025.png"
+import result2026 from "./images/result2026.png"
 import demonstration from "./images/demonstration.png"
+import terra_product_image from "./images/terra_product_image.png"
 import prev_arrow from "../MainPage/images/prev-arrow.svg";
 import next_arrow from "../MainPage/images/next-arrow.svg";
 import {Swiper, SwiperSlide} from "swiper/react";
@@ -137,7 +139,7 @@ const TerraPage = ({activePopup, setActivePopup}) => {
         <div className="product_page">
             <SEO
                 title="Terra EA — Торговий бот з найдовшою статистикою в Україні"
-                description="Terra EA: понад 2 роки підтвердженої статистики, 23 з 24 місяців у плюс. Надійний алгоритм для MT4/MT5 з річним прибутком +20% та контролем ризику."
+                description="Terra EA: понад 2 роки підтвердженої статистики, 23 з 24 місяців у плюс. Надійний алгоритм для MT4/MT5 з річним прибутком +25% та контролем ризику."
                 keywords="Terra EA, торговий робот статистика, форекс бот скачати, автоматична торгівля MT4, алгоритм RSI Bollinger, стабільний заробіток на трейдингу"
                 image={preview}
             />
@@ -240,7 +242,7 @@ const TerraPage = ({activePopup, setActivePopup}) => {
                         <div className="years_handler">
                             <div
                                 className={`top_handler ${
-                                    (hoverMode === "2025" || (!hoverMode && mode === "2025")) ? "active2025" : ""
+                                    (hoverMode === "2025" || (!hoverMode && mode === "2025")) ? "active2025" : (hoverMode === "2026" || (!hoverMode && mode === "2026")) ? "active2026" : ""
                                 }`}
                             ></div>
 
@@ -262,6 +264,15 @@ const TerraPage = ({activePopup, setActivePopup}) => {
                                 }}
                             >
                                 2025
+                            </div>
+                            <div
+                                className={`year2026 ${mode === "2026" ? "active" : ""}`}
+                                onClick={() => {
+                                    setHoverMode("2026")
+                                    setMode("2026")
+                                }}
+                            >
+                                2026
                             </div>
                         </div>
 
@@ -287,7 +298,7 @@ const TerraPage = ({activePopup, setActivePopup}) => {
                         </div>
 
                         <a
-                            href="https://www.myfxbook.com/members/alg0_o/terra-ea-v2/11649755"
+                            href={mode === "2026" ? "https://www.myfxbook.com/portfolio/terra-ea-v2/11649755" : "https://www.myfxbook.com/members/alg0_o/terra-ea-v2/11649755"}
                             target="_blank"
                             rel="noreferrer"
                         >
@@ -298,7 +309,7 @@ const TerraPage = ({activePopup, setActivePopup}) => {
                     </motion.div>
 
                     <motion.div className="result_image" {...fadeNumeric} custom={2}>
-                        <img src={mode === "2024" ? result2024 : result2025} alt="" />
+                        <img src={mode === "2024" ? result2024 : mode === "2025" ? result2025 : result2026} alt="" />
                     </motion.div>
                 </div>
             </div>
@@ -405,7 +416,7 @@ const TerraPage = ({activePopup, setActivePopup}) => {
 
                             <div className="test_detail_item">
                                 {t.terra.tests.maxDrawdown}
-                                <div className="test_detail_number">31.42%</div>
+                                <div className="test_detail_number">14.62%</div>
                             </div>
 
                             <div className="test_theme mt24">
@@ -499,7 +510,7 @@ const TerraPage = ({activePopup, setActivePopup}) => {
             <div className="buy_block_fs">
                 <div className="buy_block">
                     <motion.div className="buy_block_image" {...fadeNumeric} custom={1}>
-                        <img src={bottom_product_image} alt="" />
+                        <img src={terra_product_image} alt="" />
                     </motion.div>
 
                     <motion.div className="buy_block_info" {...fadeNumeric} custom={2}>
@@ -514,7 +525,7 @@ const TerraPage = ({activePopup, setActivePopup}) => {
                                 <div className="bot_stat_name">
                                     {t.terra.stats.yearProfit}
                                 </div>
-                                <div className="bot_stat_num">+20%</div>
+                                <div className="bot_stat_num">+25%</div>
                             </div>
 
                             <div className="bot_stat_item">

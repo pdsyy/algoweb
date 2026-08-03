@@ -138,8 +138,8 @@ const Header = ({dark, visibleHeader, setVisibleHeader}) => {
                 </div>
                 <div className={`bots_list_mob_menu ${activeBotList ? "active_bot_list" : ""}`}>
                     <a href = "/terra"><div className="menu_item">Terra EA</div></a>
-                   <a href = "/aero"><div className="menu_item">Aero EA</div></a>
-                        <a href = "/hydro"><div className="menu_item">Hydro EA</div></a>
+                    <a href = "/aero"><div className="menu_item">Aero EA</div></a>
+                    <a href = "/hydro"><div className="menu_item">Hydro EA</div></a>
                     <a href="/prop">
                         <div className="menu_item prop_bot_menu">Prop EA <span>NEW</span></div>
                     </a>

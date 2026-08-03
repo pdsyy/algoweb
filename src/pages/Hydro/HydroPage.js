@@ -6,8 +6,10 @@ import advantageIcon2 from "./images/advantage_icon2.svg"
 import advantageIcon3 from "./images/connection_icon.svg"
 import advantageIcon4 from "./images/connetction_icon2.svg"
 import advantageIcon5 from "./images/bot_icon.svg"
-import result2025 from "./images/result2025.png"
-import hydroBuyImage from "./images/hydroBuyBlock.png"
+import mt5_stat from "./images/mt5_stat.png"
+import mt4_stat from "./images/mt4_stat_s.png"
+import mt4_stat_2026 from "./images/mt4_2026.png"
+import hydro_product_image from "./images/hydro_product_image.png"
 import how_to_image from "./images/how_to_image.png"
 import prev_arrow from "../MainPage/images/prev-arrow.svg";
 import next_arrow from "../MainPage/images/next-arrow.svg";
@@ -45,7 +47,7 @@ const HydroPage = ({activePopup, setActivePopup}) => {
     const { t } = useLanguage();
 
     const [hoverMode, setHoverMode] = useState(null);
-    const [mode, setMode] = useState("2024");
+    const [mode, setMode] = useState("mt4");
 
 
     const reviews_images = [review_image1, review_image2, review_image3, review_image4, review_image5, review_image6];
@@ -130,6 +132,10 @@ const HydroPage = ({activePopup, setActivePopup}) => {
         viewport: baseViewport,
         transition: baseTransition
     };
+
+
+    const [hoverModeYear, setHoverModeYear] = useState(null);
+    const [modeYear, setModeYear] = useState("2026");
 
     return (
         <div className="product_page hydro">
@@ -230,9 +236,70 @@ const HydroPage = ({activePopup, setActivePopup}) => {
             <div className="product_result_fs">
                 <div className="product_result">
                     <div className="product_result_info">
-                        <motion.div className="product_name" {...fadeNumeric} custom={1}>
+                        {/* <motion.div className="product_name" {...fadeNumeric} custom={1}>
                             {t.hydro.hero.botName}
-                        </motion.div>
+                        </motion.div>*/}
+                        <div className = "year_aero_handler">
+                            <div className="mt_handler">
+                                <div
+                                    className={`mt_top_handler ${
+                                        (hoverMode === "mt5" || (!hoverMode && mode === "mt5")) ? "active_mt5" : ""
+                                    }`}
+                                ></div>
+
+                                <div
+                                    className={`mt4 ${mode === "mt4" ? "active" : ""}`}
+                                    onClick={() => {
+                                        setHoverMode("mt4")
+                                        setHoverModeYear("2026")
+                                        setMode("mt4")
+                                        setModeYear("2026")
+                                    }}
+                                >
+                                    mt5
+                                </div>
+
+                                <div
+                                    className={`mt5 ${mode === "mt5" ? "active" : ""}`}
+                                    onClick={() => {
+                                        setHoverMode("mt5")
+                                        setMode("mt5")
+                                        setHoverModeYear("2025")
+                                    }}
+                                >
+                                    mt4
+                                </div>
+                            </div>
+
+
+                            <div className={`mt_handler ${mode === "mt4" ? "only2026" : ""}`}>
+                                <div
+                                    className={`mt_top_handler ${
+                                        (hoverModeYear === "2026" || (!hoverModeYear && modeYear === "2026")) ? "" : "active_mt5"
+                                    }`}
+                                ></div>
+
+                                <div
+                                    className={`mt4 ${modeYear === "2025" ? "active" : ""}`}
+                                    onClick={() => {
+                                        setHoverModeYear("2026")
+                                        setModeYear("2025")
+                                    }}
+                                >
+                                    2025
+                                </div>
+
+                                <div
+                                    className={`mt5 ${modeYear === "2026" ? "active" : ""}`}
+                                    onClick={() => {
+                                        setHoverModeYear("2025")
+                                        setModeYear("2026")
+                                    }}
+                                >
+                                    2026
+                                </div>
+                            </div>
+                        </div>
                         <motion.div className="result_block_name_aero" {...fadeNumeric} custom={2}>
                             {t.hydro.results.subtitle}
                         </motion.div>
@@ -248,7 +315,7 @@ const HydroPage = ({activePopup, setActivePopup}) => {
                             ))}
                         </motion.div>
 
-                        <motion.a href="https://www.myfxbook.com/portfolio/hydro-ea--4-risk/11886037"
+                        <motion.a href={mode === "mt5" ? "https://www.myfxbook.com/portfolio/hydro-mt4--1-year/12118207" : "https://www.myfxbook.com/portfolio/hydro-mt5--7-months/12118210"}
                                   target="_blank" rel="noreferrer" {...fadeNumeric} custom={5}>
                             <div className="see_stat_button">
                                 {t.aero.results.button}
@@ -256,7 +323,7 @@ const HydroPage = ({activePopup, setActivePopup}) => {
                         </motion.a>
                     </div>
                     <motion.div className="result_image" {...fadeUp}>
-                        <img src={result2025} alt="Statistics"/>
+                        <img src={mode === "mt5" ? modeYear === "2025" ? mt4_stat : mt4_stat_2026 : mt5_stat} alt="Statistics"/>
                     </motion.div>
                 </div>
             </div>
@@ -449,7 +516,7 @@ const HydroPage = ({activePopup, setActivePopup}) => {
             <div className="buy_block_fs">
                 <div className="buy_block">
                     <motion.div className="buy_block_image" {...fadeLeft}>
-                        <img src={hydroBuyImage} alt="Hydro EA"/>
+                        <img src={hydro_product_image} alt="Hydro EA"/>
                     </motion.div>
                     <motion.div className="buy_block_info" {...fadeRight}>
                         <div className="product_name_bottom">

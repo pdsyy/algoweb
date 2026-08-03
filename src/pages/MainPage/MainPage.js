@@ -10,10 +10,6 @@ import market_image4 from "./images/market_image4.png"
 import market_image5 from "./images/market_image5.png"
 import market_image6 from "./images/market_image6.png"
 import market_image7 from "./images/market_image7.png"
-import mql_pl from "./images/mql_pl.svg"
-import mql5_2x from "./images/mql_f.png"
-import metaTrader_icon from "./images/metaTrader_icon_light.svg"
-import mql5_light from "./images/mql5_light.svg"
 import firstDealImage from "./images/firstDealImage.png"
 import firstDealItem1 from "./images/firstDealItem1.svg"
 import firstDealItem2 from "./images/firstDealImage2.svg"
@@ -38,6 +34,7 @@ import review_image6 from "./images/review_image6.png"
 import circles_bg from "./images/circles.svg"
 import select_bot_img from "./images/select_bot_img.png"
 import select_bot_img_mob from "./images/select_bot_img_mob.png"
+import algo_p_image from "./images/algo_p_image.png"
 import tg_icon from "../../images/tg_icon.svg"
 import instagram_icon from "../../images/insta_icon.svg"
 import youtube_icon from "../../images/youtube_icon.svg"
@@ -51,15 +48,21 @@ import "swiper/css";
 import "swiper/css/navigation";
 import logo from "../../images/logo.svg";
 import {useScroll} from "../../context/ScrollContext";
-import {motion} from "framer-motion"
+import {motion, useTransform, useScroll as useCustomScroll, AnimatePresence} from "framer-motion"
 import SEO from "../../SEO";
 import preview from "../../images/logo192.png"
 import {useLanguage} from "../../context/LanguageProvider";
 import PopupBot from "../../components/PopupBot";
 import AnimatedNumber from "../../components/AnimatedNumber";
+import trailer_preview from "./images/trailer_preview.png";
 
 const MainPage = ({activePopup, setActivePopup, visibleHeader, setVisibleHeader}) => {
     const {t} = useLanguage();
+
+    const [isMobile, setIsMobile] = useState(false);
+    useEffect(() => {
+        setIsMobile(window.innerWidth < 768);
+    }, []);
 
 
     useEffect(() => {
@@ -204,6 +207,23 @@ const MainPage = ({activePopup, setActivePopup, visibleHeader, setVisibleHeader}
 
     const [visibleBgProp, setVisibleBgProp] = useState(false)
 
+
+    const containerRef = useRef(null);
+
+    const {scrollYProgress} = useCustomScroll({
+        target: containerRef,
+        offset: ["start start", "end end"],
+    });
+
+    const width = useTransform(scrollYProgress, [0, 0.9], ["554px", "1344px"]);
+
+
+    const [isPlaying, setIsPlaying] = useState(false);
+    const handlePlay = () => {
+        setIsPlaying(true);
+    };
+
+
     return (
 
         <div className="main_page">
@@ -292,27 +312,94 @@ const MainPage = ({activePopup, setActivePopup, visibleHeader, setVisibleHeader}
                     </motion.div>
                 </div>
 
-                <div className="main_page_mql5_fs">
-                    <motion.div className="main_page_mql5" {...fadeUp}>
-                        <div className="mql_info">
-                            <div className="meta_trader_badge">
-                                <img src={metaTrader_icon} alt="Meta Trader Icon"/>
-                                Metatrader
-                            </div>
-                            <div className="mql5_block_title">
-                                {t.mql5.title}
-                            </div>
-                            <div className="mql5_block_description"  dangerouslySetInnerHTML={{__html: t.mql5.description}}/>
-                            <a className="open_mql5_black"
-                               href="https://www.mql5.com/en/users/ferwer31234/news"
-                               target="_blank"
-                               rel="noopener noreferrer">
-                                {t.buttons.openMql}
-                            </a>
+
+                {isMobile ?
+                    <div className="trailer_main_page">
+                        <motion.h2 {...fadeUp}>
+                            {t.home.trailer}
+                        </motion.h2>
+
+                        <motion.div className="trailer_video_block" {...fadeRight}>
+
+                            <iframe
+                                key={isPlaying ? "playing" : "stopped"}
+                                style={{width: '100%', height: '100%', border: 'none'}}
+                                src={
+                                    isPlaying
+                                        ? "https://www.youtube.com/embed/zH1KVCrpSm0?autoplay=1&mute=0&si=oCgsWa31-1ZkLTj1"
+                                        : "about:blank"
+                                }
+                                title="YouTube video player"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowFullScreen
+                            />
+
+                            <AnimatePresence>
+                                {!isPlaying && (
+                                    <motion.div
+                                        key="cover"
+                                        initial={{opacity: 1}}
+                                        exit={{opacity: 0, scale: 1.05}}
+                                        transition={{duration: 0.5, ease: "easeInOut"}}
+                                        className="video_cover_wrapper"
+                                        onClick={handlePlay}
+                                    >
+                                        <img src={trailer_preview} alt="Video Cover" loading="lazy"/>
+                                    </motion.div>
+                                )}
+                            </AnimatePresence>
+                        </motion.div>
+                    </div> : <div ref={containerRef} className="video_container_main">
+                        <div className="sticky_video_block">
+
+                            <motion.h2 {...fadeUp} style={{marginBottom: "20px"}}>
+                                {t.home.trailer}
+                            </motion.h2>
+
+                            <motion.div
+                                className="trailer_video_block"
+                                style={{
+                                    width,
+                                    overflow: "hidden",
+                                    aspectRatio: "16/9",
+                                    background: isPlaying ? "#000" : "none"
+                                }}
+                                {...fadeRight}
+                            >
+                                <iframe
+                                    key={isPlaying ? "playing" : "stopped"}
+                                    style={{width: '100%', height: '100%', border: 'none'}}
+                                    src={
+                                        isPlaying
+                                            ? "https://www.youtube.com/embed/zH1KVCrpSm0?autoplay=1&mute=0&si=oCgsWa31-1ZkLTj1"
+                                            : "about:blank"
+                                    }
+                                    title="YouTube video player"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    allowFullScreen
+                                />
+
+                                <AnimatePresence>
+                                    {!isPlaying && (
+                                        <motion.div
+                                            key="cover"
+                                            initial={{opacity: 1}}
+                                            exit={{opacity: 0, scale: 1.05}}
+                                            transition={{duration: 0.5, ease: "easeInOut"}}
+                                            className="video_cover_wrapper"
+                                            onClick={handlePlay}
+                                            style={{position: 'absolute', inset: 0, cursor: 'pointer'}}
+                                        >
+                                            <img src={trailer_preview} alt="Video Cover" loading="lazy"
+                                                 style={{width: '100%', height: '100%', objectFit: 'cover'}}/>
+                                        </motion.div>
+                                    )}
+                                </AnimatePresence>
+                            </motion.div>
+
                         </div>
-                        <img src={mql5_2x} className="mql5_big_image" alt="mql5_logo"/>
-                    </motion.div>
-                </div>
+                    </div>
+                }
 
 
                 <div className="effective_algorithm" id="advantages">
@@ -382,7 +469,6 @@ const MainPage = ({activePopup, setActivePopup, visibleHeader, setVisibleHeader}
                                 </div>
                                 <div className = "bot_gradient_border">
                                     <div className="bot_item">
-                                        {el.name === "Aero EA" ? <img src={mql_pl} alt="" className="mql_pl"/> : ""}
                                         <div className="bot_image">
                                             {/*el.prop && <div className="prop_pl">{t.home.catalog.propLabel}</div>*/}
                                             <img src={el.image} alt={el.name}/>
@@ -413,34 +499,17 @@ const MainPage = ({activePopup, setActivePopup, visibleHeader, setVisibleHeader}
                                             </div>
                                         </div>
 
-                                        {el.name === "Aero EA" ?
-                                            <div className = "aero_card_buttons">
-                                                <a href={el.href}>
-                                                    <div className="bot_more_details">
-                                                        {t.home.catalog.moreDetails}
-                                                    </div>
-                                                </a>
-                                                <a href="https://www.mql5.com/en/market/product/176860?source=Site+Market+My+Products+Page#description" target="_blank"
-                                                   rel="noopener noreferrer" className = "mql_card_button">
-                                                    <div className="mql_aero_card_button">
-                                                        {t.buttons.openMql}
-                                                    </div>
-                                                </a>
+                                        <a href={el.href}>
+                                            <div className="bot_more_details">
+                                                {t.home.catalog.moreDetails}
                                             </div>
-                                            :
-                                            <a href={el.href}>
-                                                <div className="bot_more_details">
-                                                    {t.home.catalog.moreDetails}
-                                                </div>
-                                            </a>
-                                        }
+                                        </a>
                                     </div>
                                 </div>
                             </motion.div> :
 
                                 <div className = "bot_gradient_border">
                                     <div className="bot_item">
-                                        {el.name === "Aero EA" ? <img src={mql_pl} alt="" className="mql_pl"/> : ""}
                                         <div className="bot_image">
                                             {/*el.prop && <div className="prop_pl">{t.home.catalog.propLabel}</div>*/}
                                             <img src={el.image} alt={el.name}/>
@@ -475,27 +544,11 @@ const MainPage = ({activePopup, setActivePopup, visibleHeader, setVisibleHeader}
                                             ✓ {t.home.piecePay}
                                         </div>
 
-                                        {el.name === "Aero EA" ?
-                                            <div className = "aero_card_buttons">
-                                                <a href={el.href}>
-                                                    <div className="bot_more_details">
-                                                        {t.home.catalog.moreDetails}
-                                                    </div>
-                                                </a>
-                                                <a href="https://www.mql5.com/en/market/product/176860?source=Site+Market+My+Products+Page#description" target="_blank"
-                                                   rel="noopener noreferrer" className = "mql_card_button">
-                                                    <div className="mql_aero_card_button">
-                                                        {t.buttons.openMql}
-                                                    </div>
-                                                </a>
+                                        <a href={el.href}>
+                                            <div className="bot_more_details">
+                                                {t.home.catalog.moreDetails}
                                             </div>
-                                            :
-                                            <a href={el.href}>
-                                                <div className="bot_more_details">
-                                                    {t.home.catalog.moreDetails}
-                                                </div>
-                                            </a>
-                                        }
+                                        </a>
                                     </div>
                                 </div>
                             }
@@ -565,7 +618,7 @@ const MainPage = ({activePopup, setActivePopup, visibleHeader, setVisibleHeader}
                                             {t.prop.buySection.labels.price}
                                         </div>
                                         <div className="advantages_num">
-                                            399
+                                            350
                                             <span>USD</span>
                                         </div>
                                     </div>
@@ -645,7 +698,7 @@ const MainPage = ({activePopup, setActivePopup, visibleHeader, setVisibleHeader}
                                     <div className="test_detail_item">
                                         {t.prop.calculator.labels.botPrice}
                                         <div className="test_detail_number">
-                                            399<span className = "usd_main">USD</span>
+                                            350<span className = "usd_main">USD</span>
                                         </div>
                                     </div>
                                     <div className="test_detail_item">
@@ -778,13 +831,13 @@ const MainPage = ({activePopup, setActivePopup, visibleHeader, setVisibleHeader}
                             <div className="select_bot_desc">
                                 {t.home.consult.desc}
                             </div>
-                            <a href="https://t.me/volodymyrbbk" target="_blank" rel="noreferrer">
+                            <a href="https://telegram.me/vladimirbabak_mql" target="_blank" rel="noreferrer">
                                 <div className="consult_button">
                                     {t.home.consult.button}
                                 </div>
                             </a>
                         </div>
-                        <img src={window.innerWidth < 768.1 ? select_bot_img_mob : select_bot_img} alt="Consultation"/>
+                        <img src={algo_p_image} alt="Consultation"/>
                     </div>
                 </motion.div>
 
