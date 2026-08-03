@@ -668,7 +668,7 @@ const MainPage = ({activePopup, setActivePopup, visibleHeader, setVisibleHeader}
                                             {t.prop.buySection.labels.price}
                                         </div>
                                         <div className="advantages_num">
-                                            350
+                                            599
                                             <span>USD</span>
                                         </div>
                                     </div>
@@ -748,7 +748,7 @@ const MainPage = ({activePopup, setActivePopup, visibleHeader, setVisibleHeader}
                                     <div className="test_detail_item">
                                         {t.prop.calculator.labels.botPrice}
                                         <div className="test_detail_number">
-                                            350<span className = "usd_main">USD</span>
+                                            599<span className = "usd_main">USD</span>
                                         </div>
                                     </div>
                                     <div className="test_detail_item">

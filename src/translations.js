@@ -146,7 +146,7 @@ export const translations = {
                     "Гарантія 100% ідентичності ваших результатів з нашими"
                 ],
                 botName: "TERRA EA",
-                botPrice: 800
+                botPrice: 1000
             }, calculator: {
                 titleAccent: "Розрахуйте свою",
                 title: "довгострокову дохідність",
@@ -389,7 +389,7 @@ export const translations = {
             bestOfferProp:"Найкращий вибір для проп-компаній",
             piecePay: "Доступна оплата частинами",
             trailer:"Трейлер",
-            mainVideoText:"Що ми робимо",
+            mainVideoText:"Що ми створюємо",
             mainVideoDesc:"Наш офіційний тизер — філософія, елементи та стандарти, що лежать в основі кожної системи, яку ми випускаємо.",
             mainVideoButton:"Дізнайтеся більше про Algo",
             botsList: [
@@ -397,7 +397,7 @@ export const translations = {
                     name: "Terra EA",
                     description: "Бот з найдовшою публічною статистикою в Україні.",
                     advantages: {yearProfit: "+25%", maxDrawDown: "16.5%", winRate: "72.3%"},
-                    price: 800,
+                    price: 1000,
                     href: "/terra",
                     prop: false,
                     paying: true,
@@ -1008,7 +1008,7 @@ export const translations = {
                     "Гарантия 100% идентичности ваших результатов с нашими"
                 ],
                 botName: "TERRA EA",
-                botPrice: 800
+                botPrice: 1000
             }, calculator: {
                 titleAccent: "Рассчитайте свою",
                 title: "долгосрочную доходность",
@@ -1258,7 +1258,7 @@ export const translations = {
                     name: "Terra EA",
                     description: "Бот с самой долгой публичной статистикой в Украине.",
                     advantages: {yearProfit: "+25%", maxDrawDown: "16.5%", winRate: "72.3%"},
-                    price: 800,
+                    price: 1000,
                     href: "/terra",
                     prop: false,
                     paying: true,
@@ -1727,7 +1727,7 @@ export const translations = {
                     "100% guarantee that your results will match ours"
                 ],
                 botName: "TERRA EA",
-                botPrice: 800
+                botPrice: 1000
             },
             calculator: {
                 titleAccent: "Calculate your",
@@ -1989,7 +1989,7 @@ export const translations = {
                     name: "Terra EA",
                     description: "The bot with the longest public statistics in Ukraine.",
                     advantages: {yearProfit: "+25%", maxDrawDown: "16.5%", winRate: "72.3%"},
-                    price: 800,
+                    price: 1000,
                     href: "/terra",
                     prop: false,
                     paying: true,
