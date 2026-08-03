@@ -444,7 +444,7 @@ const MainPage = ({activePopup, setActivePopup, visibleHeader, setVisibleHeader}
                                     className="video_cover_wrapper"
                                     onClick={handlePlay}
                                 >
-                                    <Image src={video_preview_main} priority style={{height: "100%"}} alt="Video Cover"/>
+                                    <img src={video_preview_main} style={{height: "100%"}} alt="Video Cover"/>
                                 </motion.div>
                             )}
                         </AnimatePresence>
