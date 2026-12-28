@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "destination": "https://algo-world.com/:path*",
+      "permanent": true
+    }
+  ]
+}
